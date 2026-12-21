@@ -7,6 +7,7 @@ import LoginPage from './pages/LoginPage';
 import AppLayout from './layouts/AppLayout';
 import PlaceholderPage from './pages/PlaceholderPage';
 import MedicinePage from './features/medicine/MedicinePage';
+import ShelfPage from './features/shelf/ShelfPage';
 
 export default function App() {
   return (
@@ -56,15 +57,7 @@ export default function App() {
                 />
               }
             />
-            <Route
-              path="shelf"
-              element={
-                <PlaceholderPage
-                  title="Shelf"
-                  description="Organize rack and shelf locations so medicines are easy to find."
-                />
-              }
-            />
+            <Route path="shelf" element={<ShelfPage />} />
             <Route
               path="profile"
               element={
