@@ -9,6 +9,8 @@ import medicineRoutes from "./modules/medicines/medicines.routes.js";
 import shelfRoutes from "./modules/shelf/shelf.routes.js";
 import sellsRoutes from "./modules/sells/sells.routes.js";
 import expensesRoutes from "./modules/expenses/expenses.routes.js";
+import profileRoutes from "./modules/profile/profile.routes.js";
+import dashboardRoutes from "./modules/dashboard/dashboard.routes.js";
 import { errorMiddleware } from "./middlewares/error.middleware.js";
 
 const app = express();
@@ -37,6 +39,8 @@ app.use("/api/medicines", medicineRoutes);
 app.use("/api/shelves", shelfRoutes);
 app.use("/api/sells", sellsRoutes);
 app.use("/api/expenses", expensesRoutes);
+app.use("/api/profile", profileRoutes);
+app.use("/api/dashboard", dashboardRoutes);
 
 app.use(errorMiddleware);
 

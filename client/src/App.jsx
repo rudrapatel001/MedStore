@@ -5,11 +5,12 @@ import LandingPage from './pages/LandingPage';
 import SignupPage from './pages/SignupPage';
 import LoginPage from './pages/LoginPage';
 import AppLayout from './layouts/AppLayout';
-import PlaceholderPage from './pages/PlaceholderPage';
+import DashboardPage from './features/dashboard/DashboardPage';
 import MedicinePage from './features/medicine/MedicinePage';
-import ShelfPage from './features/shelf/ShelfPage';
 import SellsPage from './features/sells/SellsPage';
 import ExpensesPage from './features/expenses/ExpensesPage';
+import ShelfPage from './features/shelf/ShelfPage';
+import ProfilePage from './features/profile/ProfilePage';
 
 export default function App() {
   return (
@@ -31,28 +32,12 @@ export default function App() {
             }
           >
             <Route index element={<Navigate to="/app/dashboard" replace />} />
-            <Route
-              path="dashboard"
-              element={
-                <PlaceholderPage
-                  title="Dashboard"
-                  description="Store summary cards and upcoming expiry alerts will appear here."
-                />
-              }
-            />
+            <Route path="dashboard" element={<DashboardPage />} />
             <Route path="medicine" element={<MedicinePage />} />
             <Route path="sells" element={<SellsPage />} />
             <Route path="expenses" element={<ExpensesPage />} />
             <Route path="shelf" element={<ShelfPage />} />
-            <Route
-              path="profile"
-              element={
-                <PlaceholderPage
-                  title="Profile"
-                  description="Manage store info, custom expiry alert threshold, and account settings."
-                />
-              }
-            />
+            <Route path="profile" element={<ProfilePage />} />
           </Route>
 
           <Route path="*" element={<Navigate to="/" replace />} />

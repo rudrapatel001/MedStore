@@ -45,8 +45,12 @@ export function AuthProvider({ children }) {
     setUser(null);
   }
 
+  function updateUser(updatedProfile) {
+  setUser((prev) => ({ ...prev, ...updatedProfile }));
+}
+
   return (
-    <AuthContext.Provider value={{ user, loading, signup, login, logout }}>
+    <AuthContext.Provider value={{ user, loading, signup, login, logout, updateUser }}>
       {children}
     </AuthContext.Provider>
   );
