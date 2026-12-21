@@ -25,6 +25,7 @@ model Store {
   medicines          Medicine[]
   shelves            Shelf[]
   sells              Sell[]
+  expenses           Expense[]
 }
 
 model User {
@@ -120,4 +121,23 @@ model Sell {
   createdAt         DateTime  @default(now())
 
   @@index([storeId, soldAt])
+}
+
+model Expense {
+  id          String   @id @default(uuid())
+  title       String
+  category    String   @default("OTHER") // "AGENCY_PAYMENT", "RENT", "ELECTRICITY", "SALARY", "MAINTENANCE", "OTHER"
+  amount      Decimal  @db.Decimal(10, 2)
+  paymentMode String   @default("CASH") // "CASH", "UPI", "CARD", "BANK_TRANSFER"
+  vendorName  String?
+  expenseDate DateTime @default(now())
+  notes       String?
+
+  storeId     String
+  store       Store    @relation(fields: [storeId], references: [id], onDelete: Cascade)
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([storeId, expenseDate])
 }

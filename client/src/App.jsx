@@ -9,6 +9,7 @@ import PlaceholderPage from './pages/PlaceholderPage';
 import MedicinePage from './features/medicine/MedicinePage';
 import ShelfPage from './features/shelf/ShelfPage';
 import SellsPage from './features/sells/SellsPage';
+import ExpensesPage from './features/expenses/ExpensesPage';
 
 export default function App() {
   return (
@@ -41,15 +42,7 @@ export default function App() {
             />
             <Route path="medicine" element={<MedicinePage />} />
             <Route path="sells" element={<SellsPage />} />
-            <Route
-              path="expenses"
-              element={
-                <PlaceholderPage
-                  title="Expenses"
-                  description="Track agency purchase payments and daily store expenses here."
-                />
-              }
-            />
+            <Route path="expenses" element={<ExpensesPage />} />
             <Route path="shelf" element={<ShelfPage />} />
             <Route
               path="profile"
