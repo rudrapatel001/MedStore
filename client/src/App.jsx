@@ -6,6 +6,7 @@ import SignupPage from './pages/SignupPage';
 import LoginPage from './pages/LoginPage';
 import AppLayout from './layouts/AppLayout';
 import PlaceholderPage from './pages/PlaceholderPage';
+import MedicinePage from './features/medicine/MedicinePage';
 
 export default function App() {
   return (
@@ -36,15 +37,7 @@ export default function App() {
                 />
               }
             />
-            <Route
-              path="medicine"
-              element={
-                <PlaceholderPage
-                  title="Medicine"
-                  description="Add new stock (company, agency, batch, expiry, MRP, purchase price) and search inventory here."
-                />
-              }
-            />
+            <Route path="medicine" element={<MedicinePage />} />
             <Route
               path="sells"
               element={

@@ -10,16 +10,19 @@ datasource db {
 }
 
 model Store {
-  id              String   @id @default(uuid())
-  name            String
-  address         String?
-  phone           String?
-  expiryAlertDays Int      @default(60)
-  plan            String   @default("FREE") // "FREE", "PRO", "LIFETIME_FREE"
-  createdAt       DateTime @default(now())
-  updatedAt       DateTime @updatedAt
+  id                 String         @id @default(uuid())
+  name               String
+  address            String?
+  phone              String?
+  expiryAlertDays    Int            @default(30)
+  plan               String         @default("FREE") // "FREE", "PRO", "LIFETIME_FREE"
+  defaultTypesSeeded Boolean        @default(false)
+  createdAt          DateTime       @default(now())
+  updatedAt          DateTime       @updatedAt
 
-  users           User[]
+  users              User[]
+  medicineTypes      MedicineType[]
+  medicines          Medicine[]
 }
 
 model User {
@@ -33,4 +36,40 @@ model User {
   store        Store    @relation(fields: [storeId], references: [id], onDelete: Cascade)
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
+}
+
+model MedicineType {
+  id        String     @id @default(uuid())
+  name      String
+  storeId   String
+  store     Store      @relation(fields: [storeId], references: [id], onDelete: Cascade)
+  medicines Medicine[]
+  createdAt DateTime   @default(now())
+
+  @@unique([storeId, name])
+}
+
+model Medicine {
+  id            String        @id @default(uuid())
+  name          String
+  companyName   String
+  agencyName    String
+  batchNumber   String?
+  expiryDate    DateTime
+  purchasePrice Decimal       @db.Decimal(10, 2)
+  mrp           Decimal       @db.Decimal(10, 2)
+  quantity      Int           @default(0)
+  notes         String?
+
+  typeId        String?
+  type          MedicineType? @relation(fields: [typeId], references: [id], onDelete: SetNull)
+
+  storeId       String
+  store         Store         @relation(fields: [storeId], references: [id], onDelete: Cascade)
+
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  @@index([storeId, name])
+  @@index([storeId, expiryDate])
 }
