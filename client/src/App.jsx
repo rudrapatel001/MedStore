@@ -8,6 +8,7 @@ import AppLayout from './layouts/AppLayout';
 import PlaceholderPage from './pages/PlaceholderPage';
 import MedicinePage from './features/medicine/MedicinePage';
 import ShelfPage from './features/shelf/ShelfPage';
+import SellsPage from './features/sells/SellsPage';
 
 export default function App() {
   return (
@@ -39,15 +40,7 @@ export default function App() {
               }
             />
             <Route path="medicine" element={<MedicinePage />} />
-            <Route
-              path="sells"
-              element={
-                <PlaceholderPage
-                  title="Sells"
-                  description="Record customer sales and automatically reduce available stock here."
-                />
-              }
-            />
+            <Route path="sells" element={<SellsPage />} />
             <Route
               path="expenses"
               element={

@@ -15,7 +15,7 @@ model Store {
   address            String?
   phone              String?
   expiryAlertDays    Int            @default(30)
-  plan               String         @default("FREE") // "FREE", "PRO", "LIFETIME_FREE"
+  plan               String         @default("FREE")
   defaultTypesSeeded Boolean        @default(false)
   createdAt          DateTime       @default(now())
   updatedAt          DateTime       @updatedAt
@@ -24,6 +24,7 @@ model Store {
   medicineTypes      MedicineType[]
   medicines          Medicine[]
   shelves            Shelf[]
+  sells              Sell[]
 }
 
 model User {
@@ -70,6 +71,7 @@ model Medicine {
   store         Store         @relation(fields: [storeId], references: [id], onDelete: Cascade)
 
   shelves       Shelf[]
+  sells         Sell[]
 
   createdAt     DateTime      @default(now())
   updatedAt     DateTime      @updatedAt
@@ -90,4 +92,32 @@ model Shelf {
   updatedAt   DateTime       @updatedAt
 
   @@index([storeId, name])
+}
+
+model Sell {
+  id                String    @id @default(uuid())
+  medicineId        String?
+  medicine          Medicine? @relation(fields: [medicineId], references: [id], onDelete: SetNull)
+
+  medicineName      String
+  companyName       String
+  batchNumber       String?
+
+  quantity          Int
+  unitPurchasePrice Decimal   @db.Decimal(10, 2)
+  unitPrice         Decimal   @db.Decimal(10, 2)
+  totalAmount       Decimal   @db.Decimal(10, 2)
+  profit            Decimal   @db.Decimal(10, 2)
+
+  customerName      String?
+  paymentMode       String    @default("CASH") // "CASH", "UPI", "CARD", "CREDIT"
+  notes             String?
+  soldAt            DateTime  @default(now())
+
+  storeId           String
+  store             Store     @relation(fields: [storeId], references: [id], onDelete: Cascade)
+
+  createdAt         DateTime  @default(now())
+
+  @@index([storeId, soldAt])
 }

@@ -7,6 +7,7 @@ import authRoutes from "./modules/auth/auth.routes.js";
 import medicineTypeRoutes from "./modules/medicine-types/medicine-types.routes.js";
 import medicineRoutes from "./modules/medicines/medicines.routes.js";
 import shelfRoutes from "./modules/shelf/shelf.routes.js";
+import sellsRoutes from "./modules/sells/sells.routes.js";
 import { errorMiddleware } from "./middlewares/error.middleware.js";
 
 const app = express();
@@ -33,6 +34,7 @@ app.use("/api/auth", authRoutes);
 app.use("/api/medicine-types", medicineTypeRoutes);
 app.use("/api/medicines", medicineRoutes);
 app.use("/api/shelves", shelfRoutes);
+app.use("/api/sells", sellsRoutes);
 
 app.use(errorMiddleware);
 
