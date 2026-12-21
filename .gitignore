@@ -1,0 +1,16 @@
+# Dependencies
+node_modules/
+
+# Secrets (NEVER commit real .env files)
+.env
+.env.*
+!.env.example
+
+# Build outputs & auto-generated Prisma client
+dist/
+server/src/generated/
+
+# Logs & OS clutter
+*.log
+.DS_Store
+Thumbs.db

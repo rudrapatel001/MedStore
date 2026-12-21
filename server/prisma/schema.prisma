@@ -1,0 +1,36 @@
+generator client {
+  provider               = "prisma-client"
+  output                 = "../src/generated/prisma"
+  generatedFileExtension = "ts"
+  importFileExtension    = "ts"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Store {
+  id              String   @id @default(uuid())
+  name            String
+  address         String?
+  phone           String?
+  expiryAlertDays Int      @default(60)
+  plan            String   @default("FREE") // "FREE", "PRO", "LIFETIME_FREE"
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  users           User[]
+}
+
+model User {
+  id           String   @id @default(uuid())
+  email        String   @unique
+  passwordHash String?  // Optional for Google Sign-In users
+  googleId     String?  @unique
+  name         String?
+  role         String   @default("OWNER")
+  storeId      String
+  store        Store    @relation(fields: [storeId], references: [id], onDelete: Cascade)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
